@@ -589,12 +589,6 @@ nav.scrolled .nav-in{min-height:48px}
   </div>
 </section>
 
-<section class="wrap rv" id="blog">
-  <div class="sec-head"><h2>Blog</h2>
-    <p>Notes on AI markets, business, and drawing.</p></div>
-  <div class="posts" id="posts"></div>
-</section>
-
 <section class="alt contact" id="contact"><div class="wrap rv">
   <h2>Let&rsquo;s Connect</h2>
   <div class="paras">
@@ -813,6 +807,7 @@ function readingTime(html){
   return Math.max(1,Math.round(words/200))+" min read";
 }
 var postsEl=document.getElementById("posts");
+if(postsEl){
 posts.forEach(function(p){
   var a=document.createElement("a");
   a.className="post-card";a.href="blog/"+p.slug+".html";
@@ -848,6 +843,7 @@ function routePost(){
 postsEl.addEventListener("click",function(e){
   var card=e.target.closest(".post-card");if(card)lastCard=card;
 });
+}
 window.addEventListener("hashchange",routePost);
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&articleEl.classList.contains("open"))location.hash="blog";
