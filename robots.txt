@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashkan-khodamorovati.github.io/sitemap.xml
