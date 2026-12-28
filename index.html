@@ -56,7 +56,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0a09; --bg2:#111110; --panel:#161615; --line:#2a2a27;
@@ -388,6 +388,59 @@ nav.scrolled .nav-in{min-height:48px}
 .foot-grid a:hover{color:var(--accent)}
 .foot-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;
   justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* hero-digital-pencil-animation-2026-12-28 */
+.hero-title{min-height:1.95em;margin-bottom:18px}
+.hero-digital,.hero-pencil{display:block;position:relative;width:fit-content;max-width:100%;white-space:nowrap}
+.hero-digital{font-family:var(--sans);font-size:min(.82em,10vw);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--ink)}
+.hero-digital-text{display:block;position:relative;clip-path:inset(-25% 100% -25% 0);
+  animation:heroDigitalType 1.25s steps(13,end) .25s forwards,heroDigitalGlitch 1.25s linear .25s both}
+.hero-digital-text::before,.hero-digital-text::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0}
+.hero-digital-text::before{color:rgba(255,84,84,.55);transform:translate(-2px,0);animation:heroGlitchLayer 1.25s linear .25s both}
+.hero-digital-text::after{color:rgba(92,220,255,.45);transform:translate(2px,0);animation:heroGlitchLayer 1.25s linear .25s both}
+.hero-cursor{position:absolute;left:0;top:.1em;width:.34em;height:.8em;margin-left:.08em;background:var(--accent);
+  box-shadow:0 0 18px rgba(216,198,144,.35);opacity:0;
+  animation:heroCursorMove 1.25s steps(13,end) .25s forwards,heroCursorBlink .72s step-end .25s 5,heroCursorFade .45s ease 3.55s forwards}
+.hero-pencil{font-family:"Caveat",var(--serif);font-size:min(.8em,8.8vw);font-weight:600;line-height:1.05;letter-spacing:-.01em;color:#f5efdf;margin-top:.08em;padding-bottom:.16em}
+.hero-pencil-text{display:block;clip-path:inset(-30% 100% -30% 0);
+  text-shadow:.35px .35px 0 rgba(245,239,223,.28),0 0 1px rgba(245,239,223,.35);
+  animation:heroPencilReveal 1.65s cubic-bezier(.45,0,.25,1) 1.75s forwards}
+.hero-pencil-line{position:absolute;left:0;bottom:0;width:100%;height:.16em;overflow:visible;color:var(--accent)}
+.hero-pencil-line path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;
+  animation:heroPencilLine 1.65s cubic-bezier(.45,0,.25,1) 1.75s forwards}
+.hero-pencil-tip{position:absolute;left:0;bottom:-.02em;width:.58em;height:.58em;opacity:0;pointer-events:none;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));
+  animation:heroPencilTip 1.65s cubic-bezier(.45,0,.25,1) 1.75s forwards}
+.hero .lede{animation-delay:3.45s}
+.hero .btns{animation-delay:3.65s}
+@keyframes heroDigitalType{to{clip-path:inset(-25% -5% -25% 0)}}
+@keyframes heroDigitalGlitch{
+  0%,18%,42%,68%,100%{transform:translate(0,0);text-shadow:none}
+  8%{transform:translate(1px,0);text-shadow:-2px 0 rgba(255,84,84,.45),2px 0 rgba(92,220,255,.35)}
+  30%{transform:translate(-1px,0);text-shadow:2px 0 rgba(255,84,84,.35),-2px 0 rgba(92,220,255,.3)}
+  56%{transform:translate(1px,0);text-shadow:-1px 0 rgba(255,84,84,.4),1px 0 rgba(92,220,255,.35)}
+  82%{transform:translate(0,0);text-shadow:-1px 0 rgba(216,198,144,.35),1px 0 rgba(92,220,255,.22)}
+}
+@keyframes heroGlitchLayer{0%,100%{opacity:0}8%,30%,56%,82%{opacity:.65}14%,38%,64%,88%{opacity:0}}
+@keyframes heroCursorMove{to{left:100%}}
+@keyframes heroCursorBlink{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}
+@keyframes heroCursorFade{to{opacity:0}}
+@keyframes heroPencilReveal{to{clip-path:inset(-30% -5% -30% 0)}}
+@keyframes heroPencilLine{to{stroke-dashoffset:0}}
+@keyframes heroPencilTip{
+  0%{left:0;opacity:0;transform:translate(-18%,8%) rotate(-2deg)}
+  7%{opacity:1}
+  25%{transform:translate(-18%,2%) rotate(1deg)}
+  50%{transform:translate(-18%,9%) rotate(-1deg)}
+  75%{transform:translate(-18%,3%) rotate(1deg)}
+  92%{opacity:1}
+  100%{left:calc(100% - .12em);opacity:0;transform:translate(-18%,10%) rotate(-2deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-digital-text,.hero-pencil-text{clip-path:none;animation:none}
+  .hero-digital-text::before,.hero-digital-text::after,.hero-cursor,.hero-pencil-tip{display:none;animation:none}
+  .hero-pencil-line path{stroke-dashoffset:0;animation:none}
+}
 </style>
 </head>
 <body>
@@ -403,7 +456,7 @@ nav.scrolled .nav-in{min-height:48px}
 <header class="wrap hero" id="top">
   <div>
     <p class="eyebrow">Iran</p>
-    <h1>I work in AI. I draw in my free time.</h1>
+    <h1 class="hero-title" aria-label="I work in AI. I draw in my free time."><span class="hero-digital" aria-hidden="true"><span class="hero-digital-text" data-text="I work in AI.">I work in AI.</span><span class="hero-cursor"></span></span><span class="hero-pencil" aria-hidden="true"><span class="hero-pencil-text">I draw in my free time.</span><svg class="hero-pencil-line" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 7 C 25 3, 55 9, 99 5" pathLength="100"/></svg><svg class="hero-pencil-tip" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 50 L44 20 L54 30 L24 60 L10 62 Z" fill="#d8c690"/><path d="M14 50 L24 60 L10 62 Z" fill="#e8dcc0"/><path d="M44 20 L54 30 L49 35 L39 25 Z" fill="#8f8a7a"/><path d="M10 62 L16 56 L20 60 Z" fill="#24231f"/></svg></span></h1>
     <div class="lede">
       <p>Market development, business research, and painting.</p>
     </div>
@@ -864,13 +917,7 @@ document.getElementById("copyEmail").addEventListener("click",function(){
 
 /* ---- UI upgrade 2026-12-27 ---- */
 (function(){
-  var h1=document.querySelector(".hero h1");
-  if(h1&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    var words=h1.textContent.trim().split(/\s+/);
-    h1.innerHTML=words.map(function(w,i){
-      return '<span class="w" style="animation-delay:'+(0.25+i*0.16)+'s">'+w+'</span>';
-    }).join(" ");
-  }
+  /* Hero headline animation is CSS-only: digital typing, then pencil draw-in. */
   var nav=document.querySelector("nav"),toTop=document.getElementById("toTop");
   var links=Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
   var sections=links.map(function(a){return document.querySelector(a.getAttribute("href"));})
