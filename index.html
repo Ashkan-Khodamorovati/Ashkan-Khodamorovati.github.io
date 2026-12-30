@@ -473,6 +473,11 @@ nav.menu-open .menu-btn .icon-close{display:block}
   .mobile-menu a:last-child{border-bottom:0}
   .mobile-menu a:active,.mobile-menu a:hover{color:var(--accent)}
 }
+
+/* header hide/show on scroll: hide scrolling up, show scrolling down */
+nav{transition:transform .35s ease,box-shadow .3s}
+nav.header-hidden{transform:translateY(-110%)}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
 </style>
 </head>
 <body>
@@ -994,6 +999,24 @@ document.getElementById("copyEmail").addEventListener("click",function(){
   menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
   document.addEventListener('click',function(e){if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setOpen(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+})();
+</script>
+
+<script>
+(function(){
+  var nav=document.getElementById('siteNav');
+  if(!nav)return;
+  var lastY=window.scrollY||0,ticking=false;
+  function update(){
+    var y=window.scrollY||0;
+    if(y<=10){nav.classList.remove('header-hidden');}
+    else if(y<lastY-4){nav.classList.add('header-hidden');}      /* scrolling up -> hide */
+    else if(y>lastY+4){nav.classList.remove('header-hidden');}   /* scrolling down -> show */
+    lastY=y;ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;window.requestAnimationFrame(update);}
+  },{passive:true});
 })();
 </script>
 </body>
