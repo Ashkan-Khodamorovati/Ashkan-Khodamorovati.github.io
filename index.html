@@ -474,7 +474,7 @@ nav.menu-open .menu-btn .icon-close{display:block}
   .mobile-menu a:active,.mobile-menu a:hover{color:var(--accent)}
 }
 
-/* header hide/show on scroll: hide scrolling up, show scrolling down */
+/* header hide/show on scroll: hide scrolling down, show scrolling up */
 nav{transition:transform .35s ease,box-shadow .3s}
 nav.header-hidden{transform:translateY(-110%)}
 @media(prefers-reduced-motion:reduce){nav{transition:none}}
@@ -1010,8 +1010,8 @@ document.getElementById("copyEmail").addEventListener("click",function(){
   function update(){
     var y=window.scrollY||0;
     if(y<=10){nav.classList.remove('header-hidden');}
-    else if(y<lastY-4){nav.classList.add('header-hidden');}      /* scrolling up -> hide */
-    else if(y>lastY+4){nav.classList.remove('header-hidden');}   /* scrolling down -> show */
+    else if(y>lastY+4){nav.classList.add('header-hidden');}      /* scrolling down -> hide */
+    else if(y<lastY-4){nav.classList.remove('header-hidden');}   /* scrolling up -> show */
     lastY=y;ticking=false;
   }
   window.addEventListener('scroll',function(){
