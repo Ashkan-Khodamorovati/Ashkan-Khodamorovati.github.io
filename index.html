@@ -455,16 +455,41 @@ nav.scrolled .nav-in{min-height:48px}
   .hero-digital-text::before,.hero-digital-text::after,.hero-cursor,.hero-pencil-tip{display:none;animation:none}
   .hero-pencil-line path{stroke-dashoffset:0;animation:none}
 }
+
+/* mobile menu */
+.menu-btn{display:none;background:none;border:1px solid var(--accent);color:var(--accent);border-radius:99px;width:44px;height:44px;min-height:44px;cursor:pointer;align-items:center;justify-content:center;flex:none;padding:0}
+.menu-btn svg{width:20px;height:20px}
+.menu-btn .icon-close{display:none}
+nav.menu-open .menu-btn .icon-open{display:none}
+nav.menu-open .menu-btn .icon-close{display:block}
+.mobile-menu{display:none}
+@media(max-width:720px){
+  .nav-links a:not(.cta){display:none}
+  .menu-btn{display:inline-flex}
+  .brand{font-size:19px}
+  .mobile-menu{display:none;flex-direction:column;padding:8px 20px 18px;border-top:1px solid var(--line)}
+  nav.menu-open .mobile-menu{display:flex}
+  .mobile-menu a{text-decoration:none;color:var(--ink);font-size:16px;font-weight:600;letter-spacing:.03em;padding:14px 6px;border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a:active,.mobile-menu a:hover{color:var(--accent)}
+}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap nav-in">
+<nav id="siteNav"><div class="wrap nav-in">
   <a class="brand" href="#top">Ashkan <em>Khodamorovati</em></a>
   <div class="nav-links">
     <a href="#work">Work</a><a href="#research">Research</a><a href="#art">Artwork</a><a href="blog/">Blog</a><a href="#about">About</a>
     <a class="cta" href="#contact">Contact</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </div>
+</div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work">Work</a><a href="#research">Research</a><a href="#art">Artwork</a><a href="blog/">Blog</a><a href="#about">About</a><a href="#contact">Contact</a>
 </div></nav>
 
 <header class="wrap hero" id="top">
@@ -953,6 +978,22 @@ document.getElementById("copyEmail").addEventListener("click",function(){
   if(toTop)toTop.addEventListener("click",function(){
     window.scrollTo({top:0,behavior:"smooth"});
   });
+})();
+</script>
+
+<script>
+(function(){
+  var nav=document.getElementById('siteNav'),btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+  if(!nav||!btn||!menu)return;
+  function setOpen(open){
+    nav.classList.toggle('menu-open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  btn.addEventListener('click',function(e){e.stopPropagation();setOpen(!nav.classList.contains('menu-open'));});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('click',function(e){if(nav.classList.contains('menu-open')&&!nav.contains(e.target))setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
 })();
 </script>
 </body>
